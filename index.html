@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Өрлеу жолы — Ғылыми жоба</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1a3a6b;
+      --blue-mid: #2d5fa0;
+      --blue-light: #e8eef7;
+      --accent: #c0392b;
+      --accent2: #e67e22;
+      --white: #ffffff;
+      --off-white: #f7f8fa;
+      --border: #d0d8e8;
+      --text: #222a3a;
+      --text-soft: #546080;
+      --shadow: 0 2px 16px rgba(26, 58, 107, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--text);
+      background: var(--off-white);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--blue);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-brand {
+      font-family: 'Merriweather', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span {
+      color: #a8c4f0;
+      font-weight: 300;
+      font-size: 0.82rem;
+      display: block;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #a8c4f0;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* ── HERO BANNER ── */
+    .hero {
+      background: linear-gradient(135deg, var(--blue) 60%, var(--blue-mid) 100%);
+      color: #fff;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(90deg,
+          transparent,
+          transparent 60px,
+          rgba(255, 255, 255, 0.02) 60px,
+          rgba(255, 255, 255, 0.02) 61px), repeating-linear-gradient(0deg,
+          transparent,
+          transparent 60px,
+          rgba(255, 255, 255, 0.02) 60px,
+          rgba(255, 255, 255, 0.02) 61px);
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #c8d9f5;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: #a8c4f0;
+      font-size: 0.7em;
+      display: block;
+      margin-top: 0.3rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: #c8d9f5;
+      max-width: 580px;
+      margin: 1.5rem auto 0;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .hero-divider {
+      width: 50px;
+      height: 3px;
+      background: var(--accent2);
+      margin: 2rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section {
+      padding: 4rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-rule {
+      width: 40px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 1rem;
+      border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-soft);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-text strong {
+      color: var(--blue);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .kpi-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue);
+      padding: 1.4rem 1.2rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-num {
+      font-family: 'Merriweather', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-top: 0.4rem;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      background: var(--blue-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 4rem 0;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+      margin-top: 2.5rem;
+    }
+
+    .photo-item {
+      overflow: hidden;
+      border-radius: 3px;
+      box-shadow: 0 4px 16px rgba(26, 58, 107, 0.15);
+    }
+
+    .photo-item:first-child {
+      grid-row: 1 / 3;
+    }
+
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-item:hover img {
+      transform: scale(1.04);
+    }
+
+    /* ── SURVEY ── */
+    .survey-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+    }
+
+    .survey-intro-box {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      color: var(--text-soft);
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .scale-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+      padding: 1rem 1.2rem;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+
+    .scale-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+    }
+
+    .scale-chip b {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-family: 'Merriweather', serif;
+      flex-shrink: 0;
+    }
+
+    .block-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .block-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--blue);
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      margin-bottom: 0;
+      border-radius: 3px 3px 0 0;
+    }
+
+    .block-roman {
+      font-family: 'Merriweather', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      opacity: 0.6;
+    }
+
+    .block-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .block-sub {
+      font-size: 0.72rem;
+      opacity: 0.65;
+      font-weight: 300;
+    }
+
+    .questions-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid var(--border);
+      border-top: none;
+      background: var(--white);
+    }
+
+    .questions-table thead th {
+      background: #f0f4fb;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .questions-table thead th:first-child {
+      text-align: left;
+      width: 40px;
+    }
+
+    .questions-table thead th:nth-child(2) {
+      text-align: left;
+    }
+
+    .questions-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .questions-table tbody tr:hover {
+      background: var(--off-white);
+    }
+
+    .questions-table tbody tr.answered {
+      background: #f0f6ff;
+    }
+
+    .questions-table td {
+      padding: 0.85rem 0.8rem;
+      border-right: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .td-num {
+      text-align: center;
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      color: var(--blue);
+      font-size: 0.85rem;
+      width: 40px;
+    }
+
+    .td-text {
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .td-rate {
+      text-align: center;
+      width: 52px;
+    }
+
+    .rate-btn {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--border);
+      background: var(--white);
+      border-radius: 50%;
+      font-family: 'Merriweather', serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .rate-btn:hover {
+      border-color: var(--blue-mid);
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+
+    .rate-btn.selected {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* ── PROGRESS & SUBMIT ── */
+    .submit-area {
+      margin-top: 2.5rem;
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .prog-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.8rem;
+    }
+
+    .prog-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--blue-mid));
+      border-radius: 3px;
+      transition: width 0.4s ease;
+      width: 0%;
+    }
+
+    .btn-submit {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      padding: 0.9rem 2.8rem;
+      border-radius: 3px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(26, 58, 107, 0.25);
+      transition: all 0.2s;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--blue-mid);
+      box-shadow: 0 6px 18px rgba(26, 58, 107, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ── RESULTS ── */
+    .results-wrap {
+      display: none;
+      padding: 4rem 0;
+    }
+
+    .results-wrap.show {
+      display: block;
+    }
+
+    .result-hero {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-mid) 100%);
+      color: #fff;
+      border-radius: 4px;
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .result-big {
+      font-family: 'Merriweather', serif;
+      font-size: clamp(4rem, 12vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .result-of {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-bottom: 1.5rem;
+    }
+
+    .result-level-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .result-desc-text {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .bk-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--blue-mid);
+      border-radius: 0 0 3px 3px;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .bk-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.8rem;
+    }
+
+    .bk-score {
+      font-family: 'Merriweather', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .bk-max {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      margin-top: 0.2rem;
+    }
+
+    .btn-retry {
+      background: transparent;
+      border: 2px solid var(--blue);
+      color: var(--blue);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.7rem 2rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .btn-retry:hover {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--blue);
+      color: #a8c4f0;
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    footer strong {
+      display: block;
+      font-family: 'Merriweather', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    footer small {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 180px 180px 180px;
+      }
+
+      .photo-item:first-child {
+        grid-row: auto;
+        grid-column: 1 / 3;
+      }
+
+      .breakdown-row {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .questions-table thead th:nth-child(3),
+      .questions-table thead th:nth-child(4),
+      .questions-table td:nth-child(3),
+      .questions-table td:nth-child(4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      Өрлеу жолы
+      <span>Ғылыми жоба · 2024–2025</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about">Жоба</a></li>
+      <li><a href="#team">Команда</a></li>
+      <li><a href="#survey">Сауалнама</a></li>
+      <li><a href="#results">Нәтиже</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Ғылыми-зерттеу жобасы</div>
+      <h1>
+        Өрлеу жолы
+        <em>Путь восхождения</em>
+      </h1>
+      <p class="hero-desc">
+        Жаңа фобиялардың интенсивтілігін объективті бағалауға арналған<br>
+        <strong style="color:#fff">Интегралдық Фобия Күші Индексін (ИФКИ)</strong> зерттеу
+      </p>
+      <div class="hero-divider"></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="section-header">
+            <div class="section-eyebrow">Жоба туралы</div>
+            <h2 class="section-title">Зерттеу мақсаты мен маңыздылығы</h2>
+            <div class="section-rule"></div>
+          </div>
+          <p>Бұл жоба студенттердегі <strong>экзаменофобияны</strong> — емтихан алдындағы қорқынышты — сандық түрде
+            өлшеудің ғылыми тәсілін зерттейді.</p>
+          <p>«Интегралдық фобия күші индексі» (ИФКИ) — жаңа фобиялардың интенсивтілігін объективті бағалауға арналған
+            <strong>валидті ғылыми құрал</strong> ретінде ұсынылады.</p>
+          <p>Зерттеу үш негізгі аспектіні қамтиды: психоэмоционалдық күй, соматикалық белгілер және мінез-құлықтық
+            факторлар.</p>
+        </div>
+        <div class="kpi-grid reveal">
+          <div class="kpi-card">
+            <div class="kpi-num">15</div>
+            <div class="kpi-label">Сұрақ</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">3</div>
+            <div class="kpi-label">Бөлім</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">60</div>
+            <div class="kpi-label">Макс. балл</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">4</div>
+            <div class="kpi-label">Деңгей</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section" id="team">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Зерттеушілер тобы</div>
+        <h2 class="section-title">Команда</h2>
+        <div class="section-rule"></div>
+      </div>
+      <div class="photo-grid reveal">
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.53.10.jpeg" alt="Team member">
+        </div>
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.53.24.jpeg" alt="Team member">
+        </div>
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.53.40.jpeg" alt="Team member">
+        </div>
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.53.50.jpeg" alt="Team member">
+        </div>
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.54.04.jpeg" alt="Team member">
+        </div>
+        <div class="photo-item">
+          <img src="WhatsApp Image 2026-04-14 at 09.54.23.jpeg" alt="Team member">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURVEY -->
+  <section class="survey-section section" id="survey">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Ғылыми инструмент</div>
+        <h2 class="section-title">САУАЛНАМА<br><small
+            style="font-size:0.55em;font-weight:400;color:var(--text-soft)">Студенттердегі экзаменофобия және оның
+            психосоматикалық белгілері</small></h2>
+        <div class="section-rule"></div>
+      </div>
+
+      <div class="survey-intro-box reveal">
+        Құрметті студент! Төмендегі сұрақтар емтихан сессиясы кезіндегі сіздің физикалық және эмоционалдық күйіңізді
+        анықтауға бағытталған. Әр тұжырымды оқып, өзіңізге сәйкес келетін жауапты таңдаңыз.
+      </div>
+
+      <div class="scale-row reveal">
+        <div class="scale-chip"><b>1</b> Ешқашан</div>
+        <div class="scale-chip"><b>2</b> Кейде</div>
+        <div class="scale-chip"><b>3</b> Жиі</div>
+        <div class="scale-chip"><b>4</b> Әрдайым</div>
+      </div>
+
+      <!-- Block I -->
+      <div class="block-section reveal">
+        <div class="block-heading">
+          <span class="block-roman">I</span>
+          <div>
+            <div class="block-name">Психоэмоционалдық күй</div>
+            <div class="block-sub">STAI негізінде</div>
+          </div>
+        </div>
+        <table class="questions-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Тұжырым</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+            </tr>
+          </thead>
+          <tbody id="block1"></tbody>
+        </table>
+      </div>
+
+      <!-- Block II -->
+      <div class="block-section reveal">
+        <div class="block-heading">
+          <span class="block-roman">II</span>
+          <div>
+            <div class="block-name">Соматикалық (Медициналық) белгілер</div>
+            <div class="block-sub">Физикалық симптомдар</div>
+          </div>
+        </div>
+        <table class="questions-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Тұжырым</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+            </tr>
+          </thead>
+          <tbody id="block2"></tbody>
+        </table>
+      </div>
+
+      <!-- Block III -->
+      <div class="block-section reveal">
+        <div class="block-heading">
+          <span class="block-roman">III</span>
+          <div>
+            <div class="block-name">Мінез-құлықтық факторлар</div>
+            <div class="block-sub">Экзаменофобия</div>
+          </div>
+        </div>
+        <table class="questions-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Тұжырым</th>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+            </tr>
+          </thead>
+          <tbody id="block3"></tbody>
+        </table>
+      </div>
+
+      <div class="submit-area reveal">
+        <div class="prog-label" id="progText">0 / 15 сұрақ жауапталды</div>
+        <div class="prog-track">
+          <div class="prog-fill" id="progFill"></div>
+        </div>
+        <button class="btn-submit" id="submitBtn" disabled onclick="showResults()">
+          Нәтижені есептеу →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <div class="results-wrap container" id="results">
+    <div class="section-eyebrow">Нәтиже</div>
+    <h2 class="section-title" style="margin-bottom:2rem">Сіздің ИФКИ көрсеткіші</h2>
+    <div class="result-hero">
+      <div class="result-big" id="totalScore">—</div>
+      <div class="result-of">/ 60 балл · ИФКИ</div>
+      <div class="result-level-badge" id="resultLevel"></div>
+      <p class="result-desc-text" id="resultDesc"></p>
+    </div>
+    <div class="breakdown-row">
+      <div class="bk-card">
+        <div class="bk-title">Психоэмоционалдық</div>
+        <div class="bk-score" id="s1">—</div>
+        <div class="bk-max">/ 20 балл</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-title">Соматикалық</div>
+        <div class="bk-score" id="s2">—</div>
+        <div class="bk-max">/ 28 балл</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-title">Мінез-құлықтық</div>
+        <div class="bk-score" id="s3">—</div>
+        <div class="bk-max">/ 12 балл</div>
+      </div>
+    </div>
+    <button class="btn-retry" onclick="resetSurvey()">← Қайталау</button>
+  </div>
+
+  <!-- TELEGRAM -->
+  <section
+    style="background: linear-gradient(135deg, #1a3a6b 60%, #2d5fa0 100%); padding: 3rem 2rem; text-align: center;">
+    <div style="max-width: 600px; margin: 0 auto;">
+      <p style="color: #c8d9f5; font-size: 1rem; font-weight: 400; margin-bottom: 1.5rem; line-height: 1.7;">
+        Толығырақ ақпарат алу үшін осы сілтеме бойынша өтіңіз
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;">
+        <a href="https://t.me/orleu_zholy_bot" target="_blank" rel="noopener noreferrer"
+          style="display: inline-flex; align-items: center; gap: 0.75rem; background: #29a8e0; color: #fff; text-decoration: none; padding: 0.85rem 2rem; border-radius: 6px; font-size: 1rem; font-weight: 600; letter-spacing: 0.03em; box-shadow: 0 4px 16px rgba(41,168,224,0.35); transition: background 0.2s, transform 0.15s;"
+          onmouseover="this.style.background='#1f8fc2'; this.style.transform='translateY(-2px)'"
+          onmouseout="this.style.background='#29a8e0'; this.style.transform='translateY(0)'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z" />
+          </svg>
+          @orleu_zholy_bot
+        </a>
+        <a href="https://wa.me/77774815464" target="_blank" rel="noopener noreferrer"
+          style="display: inline-flex; align-items: center; gap: 0.75rem; background: #25d366; color: #fff; text-decoration: none; padding: 0.85rem 2rem; border-radius: 6px; font-size: 1rem; font-weight: 600; letter-spacing: 0.03em; box-shadow: 0 4px 16px rgba(37,211,102,0.35); transition: background 0.2s, transform 0.15s;"
+          onmouseover="this.style.background='#1aad54'; this.style.transform='translateY(-2px)'"
+          onmouseout="this.style.background='#25d366'; this.style.transform='translateY(0)'">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+          </svg>
+          Кері байланыс
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <strong>Өрлеу жолы — Путь восхождения</strong>
+    Интегралдық фобия күші индексі (ИФКИ)
+    <br><small>Ғылыми жоба · 2024–2025</small>
+  </footer>
+
+  <script>
+    const questions = [
+      { id: 1, block: 1, text: 'Емтихан жақындағанда өзімді қатты ширыққан күйде сезінемін.' },
+      { id: 2, block: 1, text: 'Емтихан туралы ойлағанда көңіл-күйім күрт төмендейді.' },
+      { id: 3, block: 1, text: 'Сәтсіздікке ұшыраудан қорқыныш сезімі мазалайды.' },
+      { id: 4, block: 1, text: 'Өзімді дайынмын деп есептесем де, іштей сенімсіздік болады.' },
+      { id: 5, block: 1, text: 'Емтихан залына кірерде үрейден «бәрін ұмытып қалғандай» боламын.' },
+      { id: 6, block: 2, text: 'Емтихан алдында басымның ауыруы (қысып ауыру) байқалады.' },
+      { id: 7, block: 2, text: 'Аудиторияға кірерде аяқ-қолымның дірілдегенін сеземін.' },
+      { id: 8, block: 2, text: 'Емтихан алдында ішім ауырып немесе «үлкен дәретке» бару қажеттілігі туындайды.' },
+      { id: 9, block: 2, text: 'Емтихан тапсыру кезінде жүрегім қатты соғып, ауа жетпей қалғандай болады.' },
+      { id: 10, block: 2, text: 'Үрейден аузым кеуіп, жұтыну қиындайды немесе дауысым қалтырайды.' },
+      { id: 11, block: 2, text: 'Емтихан алдындағы түнде ұйқым бұзылады (инсомния).' },
+      { id: 12, block: 2, text: 'Қобалжыған сәтте алақаным терлеп, денемді суық тер басады.' },
+      { id: 13, block: 3, text: 'Емтиханнан қашу үшін ауырып қалғым келетін кездер болады.' },
+      { id: 14, block: 3, text: 'Билет алғанда қолымдағы қағазды дұрыс ұстай алмай қобалжимын.' },
+      { id: 15, block: 3, text: 'Емтихан аяқталған соң да ұзақ уақыт бойы өзіме келе алмаймын.' },
+    ];
+
+    const answers = {};
+
+    function buildSurvey() {
+      [1, 2, 3].forEach(b => {
+        const tbody = document.getElementById('block' + b);
+        tbody.innerHTML = '';
+        questions.filter(q => q.block === b).forEach(q => {
+          const tr = document.createElement('tr');
+          tr.id = 'row' + q.id;
+          tr.innerHTML = `
+        <td class="td-num">${q.id}</td>
+        <td class="td-text">${q.text}</td>
+        ${[1, 2, 3, 4].map(v => `<td class="td-rate"><button class="rate-btn" data-q="${q.id}" data-v="${v}" onclick="pick(${q.id},${v})">${v}</button></td>`).join('')}
+      `;
+          tbody.appendChild(tr);
+        });
+      });
+    }
+
+    function pick(qId, val) {
+      answers[qId] = val;
+      document.querySelectorAll(`[data-q="${qId}"]`).forEach(b => {
+        b.classList.toggle('selected', +b.dataset.v === val);
+      });
+      const row = document.getElementById('row' + qId);
+      if (row) row.classList.add('answered');
+      updateProg();
+    }
+
+    function updateProg() {
+      const n = Object.keys(answers).length;
+      document.getElementById('progFill').style.width = (n / 15 * 100) + '%';
+      document.getElementById('progText').textContent = n + ' / 15 сұрақ жауапталды';
+      document.getElementById('submitBtn').disabled = n < 15;
+    }
+
+    function showResults() {
+      const s1 = [1, 2, 3, 4, 5].reduce((a, i) => a + (answers[i] || 0), 0);
+      const s2 = [6, 7, 8, 9, 10, 11, 12].reduce((a, i) => a + (answers[i] || 0), 0);
+      const s3 = [13, 14, 15].reduce((a, i) => a + (answers[i] || 0), 0);
+      const total = s1 + s2 + s3;
+
+      document.getElementById('totalScore').textContent = total;
+      document.getElementById('s1').textContent = s1;
+      document.getElementById('s2').textContent = s2;
+      document.getElementById('s3').textContent = s3;
+
+      const levels = [
+        [20, 'Төмен деңгей', 'Экзаменофобия белгілері іс жүзінде байқалмайды. Эмоционалдық жағдайыңыз тұрақты, стресске деген төзімділігіңіз жоғары.'],
+        [35, 'Орташа деңгей', 'Жеңіл экзаменофобия белгілері байқалады. Бұл жағдай қалыпты болып саналады; өзін-өзі реттеу дағдыларын дамыту ұсынылады.'],
+        [50, 'Жоғары деңгей', 'Айқын экзаменофобия белгілері анықталды. Психологпен кеңесу және стресс-менеджмент бағдарламасына қатысу ұсынылады.'],
+        [60, 'Өте жоғары деңгей', 'Айқын экзаменофобия синдромы байқалады. Маман көмегіне жүгіну қажет. Бұл жағдай оқу үлгеріміне елеулі әсер етуі мүмкін.'],
+      ];
+      const [, lvl, desc] = levels.find(([max]) => total <= max) || levels[3];
+      document.getElementById('resultLevel').textContent = lvl;
+      document.getElementById('resultDesc').textContent = desc;
+
+      document.getElementById('survey').closest('section').style.display = 'none';
+      const res = document.getElementById('results');
+      res.classList.add('show');
+      res.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetSurvey() {
+      Object.keys(answers).forEach(k => delete answers[k]);
+      buildSurvey();
+      updateProg();
+      document.getElementById('results').classList.remove('show');
+      document.getElementById('survey').closest('section').style.display = '';
+      document.getElementById('survey').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Scroll reveal
+    new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 }).observe = (() => {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    })();
+
+    buildSurvey();
+  </script>
+</body>
+
+</html>
